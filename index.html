@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VM Snacks - Pindi Vantakalu</title>
+<style>
+  /* Basic Reset */
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f6ee;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header {
+    background: #FFD700;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  
+  header p {
+    margin-top: 6px;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #666;
+  }
+  
+  nav {
+    background: #F5DEB3;
+    display: flex;
+    justify-content: center;
+    padding: 15px 10px;
+    font-weight: bold;
+    box-shadow: inset 0 -5px 15px -10px rgba(0,0,0,0.25);
+  }
+  
+  nav a {
+    margin: 0 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+  }
+  
+  nav a:hover {
+    color: #b26a00;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #b26a00;
+    letter-spacing: 1px;
+  }
+  
+  .product {
+    background: #fff;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .product:hover {
+    box-shadow: 0 4px 12px rgba(178, 106, 0, 0.3);
+  }
+  
+  .product h3 {
+    margin-top: 0;
+    color: #b26a00;
+  }
+  
+  .quantity-options {
+    margin-top: 10px;
+  }
+  
+  .quantity-options button {
+    border: 2px solid #b26a00;
+    background: white;
+    color: #b26a00;
+    padding: 8px 18px;
+    margin-right: 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .quantity-options button:hover {
+    background: #b26a00;
+    color: white;
+  }
+  
+  .quantity-options button.selected {
+    background: #b26a00;
+    color: white;
+    border-color: #944e00;
+  }
+  
+  .order-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 30px auto;
+    background: #4CAF50;
+    color: white;
+    font-size: 1.2rem;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 3px 8px rgba(76, 175, 80, 0.5);
+  }
+  
+  .order-btn:hover {
+    background: #388E3C;
+  }
+  
+  .contact-info {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.25rem;
+    color: #b26a00;
+    font-weight: 600;
+  }
+  
+  .quote {
+    text-align: center;
+    font-size: 1.5rem;
+    font-style: italic;
+    margin: 30px 15px 10px;
+    color: #4CAF50;
+    font-weight: 700;
+  }
+  
+  footer {
+    background: #FFD700;
+    text-align: center;
+    padding: 15px 10px;
+    font-weight: bold;
+    color: #333;
+    box-shadow: inset 0 3px 8px -3px rgba(0,0,0,0.25);
+    margin-top: 50px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+      padding: 15px;
+    }
+    
+    nav a {
+      margin: 10px 0;
+      font-size: 1.4rem;
+    }
+    
+    .quantity-options button {
+      margin-bottom: 8px;
+      width: 100%;
+    }
+    
+    .order-btn {
+      max-width: 100%;
+    }
+  }
+</style>
+<script>
+  let selections = {};
+  function selectQuantity(item, quantityPrice, button) {
+    const container = button.parentNode;
+    Array.from(container.children).forEach(btn => btn.classList.remove('selected'));
+    button.classList.add('selected');
+    selections[item] = quantityPrice;
+  }
+  function orderOnWhatsApp() {
+    if (Object.keys(selections).length === 0) {
+      alert("Please select quantity for at least one item.");
+      return;
+    }
+    const number = "9989445451";
+    let message = "I want to order the following from VM Snacks:%0A"; 
+    for (const [item, qtyPrice] of Object.entries(selections)) {
+      message += `- ${item}: ${qtyPrice}%0A`;
+    }
+    const url = "https://wa.me/" + number + "?text=" + message;
+    window.open(url, "_blank");
+  }
+</script>
+</head>
+<body>
+  <header>
+    <h1>VM Snacks</h1>
+    <p>Authentic Pindi Vantakalu (South Indian Snacks)</p>
+  </header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Menu</a>
+    <a href="#">Order</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="container">
+    <h2>Popular Snacks</h2>
+    <div class="product">
+      <h3>Sakinalu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Sakinalu','250g - ₹120', this)">250g - ₹120</button>
+        <button onclick="selectQuantity('Sakinalu','500g - ₹230', this)">500g - ₹230</button>
+        <button onclick="selectQuantity('Sakinalu','1kg - ₹450', this)">1kg - ₹450</button>
+      </div>
+    </div>
+    <div class="product">
+      <h3>Chegodilu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Chegodilu','250g - ₹100', this)">250g - ₹100</button>
+        <button onclick="selectQuantity('Chegodilu','500g - ₹190', this)">500g - ₹190</button>
+        <button onclick="selectQuantity('Chegodilu','1kg - ₹380', this)">1kg - ₹380</button>
+      </div>
+    </div>
+    <div class="product">
+      <h3>Murukulu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Murukulu','250g - ₹130', this)">250g - ₹130</button>
+        <button onclick="selectQuantity('Murukulu','500g - ₹250', this)">500g - ₹250</button>
+        <button onclick="selectQuantity('Murukulu','1kg - ₹480', this)">1kg - ₹480</button>
+      </div>
+    </div>
+    <div class="product">
+      <h3>Ariselu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Ariselu','250g - ₹140', this)">250g - ₹140</button>
+        <button onclick="selectQuantity('Ariselu','500g - ₹270', this)">500g - ₹270</button>
+        <button onclick="selectQuantity('Ariselu','1kg - ₹520', this)">1kg - ₹520</button>
+      </div>
+    </div>
+    <div class="product">
+      <h3>Laddu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Laddu','250g - ₹110', this)">250g - ₹110</button>
+        <button onclick="selectQuantity('Laddu','500g - ₹210', this)">500g - ₹210</button>
+        <button onclick="selectQuantity('Laddu','1kg - ₹400', this)">1kg - ₹400</button>
+      </div>
+    </div>
+    <div class="product">
+      <h3>Ravva Laddu</h3>
+      <div class="quantity-options">
+        <button onclick="selectQuantity('Ravva Laddu','250g - ₹110', this)">250g - ₹110</button>
+        <button onclick="selectQuantity('Ravva Laddu','500g - ₹210', this)">500g - ₹210</button>
+        <button onclick="selectQuantity('Ravva Laddu','1kg - ₹400', this)">1kg - ₹400</button>
+      </div>
+    </div>
+    <button class="order-btn" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+    <div class="contact-info">
+      Contact us: 7286910602
+    </div>
+    <div class="quote">
+      Stay Happy and Stay Healthy!
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 VM Snacks. All Rights Reserved.
+  </footer>
+</body>
+</html>
